@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>AstroVibe ✦ Astrology</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial;background:#070612;color:#fff;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-1;opacity:.25;background-image:radial-gradient(#fff 1px,transparent 1px),radial-gradient(#f4c76a 1px,transparent 1px);background-size:90px 90px,140px 140px}
+header{width:90%;max-width:1100px;height:80px;margin:auto;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff18}
+.logo{font-size:22px;font-weight:bold}.logo span{color:#f4c76a}
+nav{display:flex;gap:30px}nav a{color:#aaa5bd;text-decoration:none;font-size:14px}nav a:hover{color:#fff}
+button{cursor:pointer}.nav-btn,.again{background:transparent;color:#f4c76a;border:1px solid #f4c76a66;padding:11px 20px;border-radius:30px}
+.hero{width:90%;max-width:1100px;min-height:620px;margin:auto;display:grid;grid-template-columns:1fr 1fr;align-items:center}
+.hero h1{font-size:clamp(48px,7vw,80px);line-height:1.05}.hero h1 span,.section h2 span{color:#f4c76a}
+.small{color:#f4c76a;letter-spacing:3px;font-size:11px;font-weight:bold;margin-bottom:18px}
+.hero p{color:#aaa5bd;line-height:1.8;max-width:530px;margin:25px 0}
+.main-btn{border:0;background:linear-gradient(100deg,#f4c76a,#dcae52);padding:16px 25px;border-radius:30px;font-weight:bold;color:#211807}
+.moon-area{height:450px;display:grid;place-items:center;position:relative}
+.moon{width:210px;height:210px;border-radius:50%;display:grid;place-items:center;font-size:90px;color:#f5dfa6;background:radial-gradient(circle at 35% 30%,#795aaa,#291b4d 55%,#090616);box-shadow:0 0 80px #9c6cff55,inset -30px -25px 50px #0009}
+.orbit{position:absolute;border:1px solid #f4c76a33;border-radius:50%}.o1{width:420px;height:420px}.o2{width:290px;height:440px;transform:rotate(55deg);border-color:#9c6cff44}
+.z{position:absolute;color:#f4c76a;font-size:25px}.z1{top:50px;left:70px}.z2{top:65px;right:55px}.z3{bottom:60px;left:75px}.z4{bottom:50px;right:70px}
+.reading,.result,.zodiac-section{width:90%;max-width:1050px;margin:auto;padding:80px 0}
+.section{text-align:center;margin-bottom:40px}.section h2{font-size:48px;margin-bottom:12px}.section>p{color:#aaa5bd}
+.form{max-width:850px;margin:auto;padding:35px;background:#141128cc;border:1px solid #ffffff15;border-radius:24px;box-shadow:0 25px 70px #0008}
+label{display:block;color:#aaa5bd;font-size:11px;letter-spacing:2px;font-weight:bold;margin-bottom:8px}label span{color:#f4c76a}
+input,select{width:100%;padding:15px;background:#0c0a1c;border:1px solid #ffffff15;border-radius:11px;color:#fff;outline:none;font-size:14px}
+input:focus,select:focus{border-color:#f4c76a}.field{margin-bottom:18px}.date-row{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.full{width:100%;margin-top:5px}.privacy{text-align:center;color:#666075;font-size:10px;margin-top:13px}
+.result-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff15;padding-bottom:25px;margin-bottom:18px}.result-head h2{font-size:48px}.result-head p{color:#aaa5bd}
+.symbol{width:120px;height:120px;border-radius:50%;display:grid;place-items:center;color:#f4c76a;font-size:55px;border:1px solid #f4c76a55;box-shadow:0 0 50px #f4c76a18}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}.card{padding:25px;min-height:175px;background:#141128cc;border:1px solid #ffffff15;border-radius:18px}.card.large{grid-column:span 2}.icon{font-size:25px;color:#f4c76a}.card h3{margin:10px 0;font-family:Georgia}.card h2,.card strong{color:#f4c76a}.card strong{font-size:35px}.card p{color:#aaa5bd;line-height:1.7;font-size:13px}
+.again{display:block;margin:30px auto}.zodiac-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.zcard{text-align:center;padding:22px 10px;background:#141128aa;border:1px solid #ffffff15;border-radius:17px}.zcard b{font-size:32px;color:#f4c76a}.zcard h3{margin:8px}.zcard p{font-size:10px;color:#aaa5bd}
+footer{width:90%;max-width:1050px;margin:auto;padding:30px 0;border-top:1px solid #ffffff15;display:flex;justify-content:space-between;color:#777080;font-size:12px}
+@media(max-width:750px){nav{display:none}.hero{grid-template-columns:1fr;text-align:center}.hero p{margin:20px auto}.moon-area{height:350px}.moon{width:160px;height:160px;font-size:70px}.o1{width:300px;height:300px}.o2{width:220px;height:330px}.date-row,.cards{grid-template-columns:1fr}.card.large{grid-column:auto}.zodiac-grid{grid-template-columns:repeat(2,1fr)}.result-head h2{font-size:36px}.symbol{width:90px;height:90px;font-size:40px}footer{flex-direction:column;gap:12px;text-align:center}}
+.zcard:hover{translate:0px -2px 0px;border-color: #f4c76a;}
+#sign,#personality,#signDate,#love,#career
+{color:#fff;font-size: 17px;}
+#luckyNumber,#luckyColor{color:#fff;font-size: 20px;}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">✦ Astro<span>Vibe</span></div>
+<nav><a href="#home">Home</a><a href="#reading">Reading</a><a href="#zodiac">Zodiac</a></nav>
+<button class="nav-btn"><a href="#result">Result</a></button>
+</header>
+
+<section class="hero" id="home">
+<div>
+<p class="small">✦ YOUR COSMIC STORY AWAITS</p>
+<h1 draggable="true">Discover Your<br><span>Cosmic Identity</span></h1>
+<p>Enter your birth details and discover your zodiac sign, personality, love energy, career strengths and lucky traits.</p>
+<button class="main-btn">Discover My Sign →</button>
+</div>
+
+<div class="moon-area">
+<div class="orbit o1"></div><div class="orbit o2"></div>
+<div class="moon">☾</div>
+<div class="z z1">♈</div><div class="z z2">♌</div>
+<div class="z z3">♏</div><div class="z z4">♓</div>
+</div>
+</section>
+
+
+<section class="reading" id="reading">
+<div class="section">
+<p class="small">✦ YOUR COSMIC READING</p>
+<h2>When were you <span>born?</span></h2>
+<p>Enter your birth details to unlock your personalized zodiac reading.</p>
+</div>
+
+<div class="form">
+<form id="astroform">
+<div class="field">
+<label for="name"><span>01</span> NAME</label>
+<input id="name" type="text" placeholder="Enter your name" required >
+</div>
+
+<div class="field">
+<label for="surname"><span>02</span> SURNAME</label>
+<input id="surname" type="text" placeholder="Enter your surname" required>
+</div>
+
+<div class="date-row">
+
+<div class="field">
+<label for="date"><span>03</span> DATE (Day)</label>
+<input type="number" id="date" required min="1" max="31" >
+</div>
+
+<div class="field">
+<label for="month"><span>04</span> MONTH</label>
+<input type="number" id="month" required min="1" max="12">
+</div>
+
+<div class="field">
+<label for="year"><span>05</span> BIRTH YEAR</label>
+<input type="number" id="year" required min="1900">
+</div>
+
+</div>
+
+<button class="main-btn full" id="submit">Reveal My Cosmic Profile ✦</button>
+<p class="privacy">Your information stays in this browser.</p>
+</form>
+<div id="result2"><h3 style="color: rgb(99, 3, 3); text-align: center;margin-top: 20px; background-color: #f4c76a; padding-top: 5px;padding-bottom: 8px; border-radius: 15px;">RESULT :</h3></div>
+</div>
+</section>
+
+
+<section class="result hidden" id="result">
+
+<div class="result-head">
+<div>
+<p class="small">✦ YOUR COSMIC PROFILE</p>
+<h2 id="welcome">Welcome</h2>
+<p id="dob"></p>
+</div>
+<div class="symbol" id="symbol">♌</div>
+</div>
+
+<div class="cards">
+
+<div class="card">
+<div class="icon">♈</div>
+<h3>Zodiac Sign :</h3>
+<h2 id="sign" style="text-align: center;" ></h2>
+<p id="signDate" style="text-align: center;"></p>
+</div>
+
+<div class="card">
+<div class="icon" style="color:  #f4c76a;font-weight: bolder;">✧</div>
+<h3>Personality :</h3>
+<p id="personality" ></p>
+</div>
+
+<div class="card">
+<div class="icon" style="color:  #f4c76a;font-weight: bolder;">♡</div>
+<h3>Love :</h3>
+<p id="love"></p>
+</div>
+
+<div class="card">
+<div class="icon" style="color:  #f4c76a;font-weight: bolder;">⌁</div>
+<h3>Career</h3>
+<p id="career"></p>
+</div>
+
+<div class="card">
+<div class="icon" style="color:  #f4c76a;font-weight: bolder;">✦</div>
+<h3>Lucky Number :</h3>
+<strong id="luckyNumber"style="text-align: center;"></strong>
+</div>
+
+<div class="card">
+<div class="icon">◈</div>
+<h3>Lucky Color :</h3>
+<strong id="luckyColor"style="text-align: center;" style="color:  #f4c76a;font-weight: bolder;"></strong>
+</div>
+
+</div>
+
+<button class="again" onclick="checkAgain()"><a href="#reading" style="color: whitesmoke; text-decoration: none;">↻ Check Another Birth Date</a></button>
+</section>
+
+
+<section class="zodiac-section" id="zodiac">
+<div class="section">
+<p class="small">✦ THE ZODIAC</p>
+<h2>12 Signs. <span>One Universe.</span></h2>
+</div>
+
+<div class="zodiac-grid" id="deep">
+    <div class="zcard" id="Capricorn"><b>♑</b><h3>Capricorn</h3><p>Dec 22 - Jan 19</p></div>
+<div class="zcard" id="Aquarius"><b>♒</b><h3>Aquarius</h3><p>Jan 20 - Feb 18</p></div>
+<div class="zcard" id="Pisces"><b>♓</b><h3>Pisces</h3><p>Feb 19 - Mar 20</p></div>
+<div class="zcard" id="Aries"><b>♈</b><h3>Aries</h3><p>Mar 21 - Apr 19</p></div>
+<div class="zcard" id="Taurus"><b>♉</b><h3>Taurus</h3><p>Apr 20 - May 20</p></div>
+<div class="zcard" id="Gemini"><b>♊</b><h3>Gemini</h3><p>May 21 - Jun 20</p></div>
+<div class="zcard" id="Cancer"><b>♋</b><h3>Cancer</h3><p>Jun 21 - Jul 22</p></div>
+<div class="zcard" id="Leo"><b>♌</b><h3>Leo</h3><p>Jul 23 - Aug 22</p></div>
+<div class="zcard" id="Virgo"><b>♍</b><h3>Virgo</h3><p>Aug 23 - Sep 22</p></div>
+<div class="zcard" id="Libra"><b>♎</b><h3>Libra</h3><p>Sep 23 - Oct 22</p></div>
+<div class="zcard" id="Scorpio"><b>♏</b><h3>Scorpio</h3><p>Oct 23 - Nov 21</p></div>
+<div class="zcard" id="Sagittarius"><b>♐</b><h3>Sagittarius</h3><p>Nov 22 - Dec 21</p></div>
+
+</div>
+</section>
+
+
+<footer>
+<div class="logo">✦ Astro<span>Vibe</span></div>
+<p>Made for curious minds under the same sky.</p>
+</footer>
+
+<script src="astrology.js"></script>
+</body>
+</html>
