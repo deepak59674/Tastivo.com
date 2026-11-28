@@ -251,7 +251,7 @@ setTimeout(() => {
  love1.innerHTML=`${love[de]}`+`${love[de+1]}`
  const luckcol=document.getElementById("luckyColor")
  luckcol.innerHTML=`${color[Math.floor(Math.random()*10)]}`
- luckcol.style.color=color[Math.floor(Math.random()*10)]
+ luckcol.style.color=white
  const lucknum=document.getElementById("luckyNumber")
  lucknum.innerHTML=Math.floor((Math.random())*100)
  const career=document.getElementById("career")
@@ -270,7 +270,7 @@ result.style.padding=`20px`
 result.style.border='2px red solid'
 result.style.borderRadius='10px'
 result.style.marginTop=`10px`
-form.removeEventListener('submit',printer)
+
    for(let i=0;i<12;i++)
    {
     if(zodiacSigns[month-1]===don[i].id)
@@ -279,6 +279,7 @@ form.removeEventListener('submit',printer)
       form.removeEventListener('submit',printer)
     }
    }
-   
+   form.removeEventListener('submit',printer)
 }
+
 form.addEventListener('submit',printer)   // yh main tha isko hmesha last me hi likhna hai

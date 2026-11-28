@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TastiVo</title>
+    <link rel="icon" href="./logodeep.png" type="image/X-icon">
+    <style>
+        body{font-family:Arial, Helvetica, sans-serif;padding: 0;background-color: rgb(255, 255, 255);margin: 0;}
+        #white{height: 35px;width: 35px;border-radius: 100%;background:linear-gradient(90deg,white,rgb(0, 0, 0));margin-top: 5px;padding: 12px;margin-right: 5px;}
+        #head{background-color: rgb(46, 29, 29);text-align: center;display: flex;justify-content: space-evenly;align-items: center;position: sticky;top: 0px;z-index: 99999;}
+ #Filter,#Offers,#Rating,#alcohol,#open{background-color: rgb(81, 184, 158);color: white;margin-top: 3px;font-size: 15px;}
+ button{height: 40px;width: 124px;cursor: pointer;border-radius: 4px;}
+ 
+ .card{width:300px;background-color: white;margin:10px;border-radius: 15px;box-shadow: 0 4px 8px rgba(0,0,0,0.1);transition: transform .2s;overflow: hidden;border:5px white solid;cursor: pointer;}
+ .card:hover{transform: translate(-5px);border:5px  rgb(214, 212, 212) solid;background-color: rgb(214, 212, 212);}
+ .img{ height:200px; width:100%}
+ .card-content{padding: 15px;}
+ .card-header{display:flex;justify-content: space-between;align-items: center;margin-top: 10px;}
+ .card-footer{display: flex;justify-content:space-between;text-align: center;margin-top: 10px;}
+ .card-location{display:flex;justify-content:space-between;text-align: center;margin-top: 10px;}
+ .card-header h3{margin: 0;font-size: 18px;font-weight: bold;}
+ .card-header .rating{background-color: #f4b400;padding:5px;border-radius: 5px;font-size: 15px;color: #fff;width: 40px;height: 20px;text-align: center;}
+
+ #root{display: flex;flex-direction:row;flex-wrap: wrap;justify-content: space-around;}
+
+.hidden{display:none;}
+#popup{margin-top: 50px;background-color:rgb(214, 198, 198);height: 350px;width: 300px;font-size: 19px;padding-left: 25px;border-radius: 15px;position:absolute;}
+.deep{display:flex;justify-content: center;}
+.but{padding-top: 20px;text-align: center;}
+.filteroption{padding-top: 8px;font-size: 19px;}
+.offerr{position: absolute;
+  bottom: 4px; left:0px;color: hsl(0, 0%, 1%); background: linear-gradient(90deg,rgb(15, 11, 216),rgb(218, 252, 218));padding: 5px 14px;margin: 0; font-weight: bold;border-top-right-radius: 4px;border-bottom-right-radius: 4px;}
+  
+.imgg{position: relative;;}
+.moh{display:none;}
+#search{height: 35px;width: 350px;font-size: 17px;border-top-right-radius: 4px;border-bottom-right-radius: 4px;}
+.din{height: 40px;width: 35px;background-color:white;}
+#logg,#signn{color: rgb(255, 255, 255);  width:70px;font-size: 16px;background: none;border: 0px;font-weight: bold;padding: 0px;}
+#brand,#menu-icon {  font-family: 'Trebuchet MS', sans-serif;font-size: 32px;font-weight: 900;letter-spacing: -2px; color: #222;color: white;height: 35px;
+}
+#brand span {color: #ff5733;}
+
+#side{height: 100vh;width: 250px;background-color: #1a1717;z-index: 9999;position: sticky;margin: 0;position: fixed;border: 1px solid white;color: white;}
+.sides{display:none;}
+ h3{font-size: 21px;}
+#validation {
+    height: 330px;
+    width: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items:center;
+    border: 3px solid rgb(3, 1, 119);
+    margin-top: 10px;
+    border-radius: 4px;
+    flex-wrap: wrap;
+   background-color:rgb(214, 198, 198);
+   position:absolute;
+   position:fixed;
+   z-index: 99999;
+}
+.new{display: flex;justify-content: center;}
+.submission{height: 35px;width: auto;font-size: 15px;font-weight: bold;}
+.valid{display: none}
+
+@media(max-width:1255px)
+{   
+ #search{height: 30px;width:auto;}
+ #head{display: flex;flex-wrap: wrap;align-items:center;justify-content:space-around;gap:4px;position: sticky;}
+ .din{height: 32.5px;width: auto;}
+ #brand{height: 30px;}
+ .brandi{height: 50px;display: flex;align-items: center;justify-content: center;}
+ button{height: 30px;width:auto;gap: 4px;}
+}
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+   
+</head>
+<body>
+   
+    <div id="head">
+     <span id="menu-icon"><i class="fa-solid fa-bars"></i></span>
+        
+           <div class="sear"> 
+         <label for="search"> <button class="din" ><i class="fa-etch fa-solid fa-magnifying-glass"></i></button></label>
+            <input type="text" id="search" placeholder="Don't Search Now...." name="search">
+        </div>
+        
+   <div class="brandi"> <h2 id="brand"draggable="true">Tast<span draggable="true">iV</span>o</h2></div>
+       <div class="prince">
+        <button id="Filter" ><i class="fa-solid fa-filter-circle-dollar"></i> Filter</button>
+        <button id="Offers"><i class="fa-solid fa-tags"></i> Offers</button>
+        <button id="Rating"><i class="fa-solid fa-star" style="color:whitesmoke;"></i> Rating 4.5+</button>
+        <button id="alcohol"><i class="fa-solid fa-wine-glass" style="color:whitesmoke"></i> Alcohol</button>
+        <button id="open"><i class="fa-solid fa-door-open"></i> Open now</button>
+        <button id="logg">Log in</button>
+        <button id="signn">Sign up</button>
+        <button type="button-d" id="white"></i></button>
+       </div>
+    </div>
+
+
+           <div class="new">
+           <div class="valid" id="validd">
+            <div id="validation" >
+            <form id="loginform">
+                <h3 style="text-align: center;">Login :</h3>
+                <div class="name">
+                    <label for="name">Username : </label>
+                <input type="text" name="name" required placeholder="Name"style="height: 24px;font-size:15px;font-weight: bold;"id="name">
+                <p id="error"></p>
+                </div>
+                <div class="email">
+                    <label for="email">User Email : </label>
+                <input type="email" name="email" required placeholder="Your email" style="height: 24px;font-size:15px;font-weight: bold;" id="email">
+                </div><br>   
+                <div class="mail">
+                    <label for="password"> Password : </label>
+                <input type="password" name="password" required placeholder="Create password" style="height: 24px;font-size:15px;font-weight: bold;" id="password">
+                </div>
+                <p id="paserror"></p>
+               <div style="text-align: center;"> <button class="submission">Submit</button></div>
+            </form>
+               </div>
+           </div>
+               </div>
+       
+       
+
+    <!--  filter popup option  -->
+      <div class="deep">
+      <div class="hidden" id="popup">
+      
+        <h3>Choose Filter</h3>
+        <div class="filteroption">
+            <input type="radio" id="sortrating" name="option" value="rating">
+            <label for="sortrating">Sort by Rating</label>
+        </div>
+        <div class="filteroption">
+            <input type="radio" id="chtl" name="option" value="hightolow">
+            <label for="chtl">Cost High to Low</label>
+        </div>
+        <div class="filteroption">
+            <input type="radio" id="clth" name="option" value="costlowtohigh">
+            <label for="clth">Cost Low to High</label>
+        </div>
+        <div class="filteroption">
+            <input type="radio" id="distance" name="option" value="distance" >
+            <label for="distance">Distance</label>
+        </div>
+         <div class="but"><button style="font-size: 18px;background-color: rgb(91, 177, 177);" id="applyfilter">Apply</button>
+         <button style="font-size: 18px;background-color: rgb(91, 177, 177);" id="closefilter">Close</button>
+        </div>
+        <div id="pank" class="moh"><h4 style="text-align: center;color: rgb(110, 0, 0)"><i class="fa-solid fa-filter-circle-dollar" style="color: red;"></i> 
+: Please Apply Filter</h4></div>
+        </div>
+      </div>
+       <div id="side" class="sides"> <h2 style="text-align: center;">Play Games</h2>
+        <ul>
+            <li>
+           <a href="https://deepak59674.github.io/Rock-Paper.game/" style="text-decoration: none;"><h3>Rock paper scissor</h3></a>
+            </li>
+            <li>
+                <a href="https://deepak59674.github.io/Tic_Tac_Tue.game/" style="text-decoration: none;" ><h3>Tic Tac Tue</h3></a>
+            </li>
+        </ul>
+    </div>
+
+    <!-- insert all card here -->
+    <div id="root" class="allhide"></div>
+    <script src="./final_project.js"></script>
+</body>
+</html>
