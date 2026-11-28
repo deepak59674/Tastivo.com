@@ -48,6 +48,7 @@ btn.addEventListener('click',()=>{
                brand.style.color='black';
                logg.style.color='black'
                signn.style.color='black'
+               document.getElementById("menu-icon").style.color='black'
 
             } else {
                 document.body.style.backgroundColor = 'white'; 
@@ -55,6 +56,7 @@ btn.addEventListener('click',()=>{
               brand.style.color='white'
               logg.style.color='white'
                signn.style.color='white'
+                    document.getElementById("menu-icon").style.color='white'
             }
 })
 
