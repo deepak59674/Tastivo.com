@@ -1478,6 +1478,10 @@ alc.addEventListener('click',pointer1)
 const rates=document.getElementById('Rating')
 rates.addEventListener('click',()=>{
  const result= restaurents.filter((num)=>num.rating>4.5)
+ if(rating>4)
+ {
+  document.getElementsByName("rating").style.backgroundColor="red"
+ }
   document.getElementById('root').innerHTML=" " 
   getrestaurent(result)
 })
