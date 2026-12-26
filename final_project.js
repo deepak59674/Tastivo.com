@@ -1503,11 +1503,7 @@ const pointer2=()=>{
 
 document.getElementById("popup").classList.toggle("hidden")
 if(popup.classList.contains("hidden"))
-<<<<<<< HEAD
   { document.body.style.overflow= "auto";
-=======
-  {
->>>>>>> 52dd186c0e3b3f30ed9c3070ee68b7559ca0c992
     root.style.opacity=1
        alc.addEventListener('click',pointer1)
         menu.addEventListener('click',pointer3)
