@@ -36,6 +36,15 @@
 
 
 // background color changing 39-46
+window.addEventListener("load", () => {
+    const popup = document.getElementById("welcomePopup");
+    const closeBtn = document.getElementById("closeWelcome");
+    document.body.style.overflow= "hidden"; // isse scrolloing stop ho jayega
+    closeBtn.addEventListener("click", () => {
+        popup.style.display = "none";
+        document.body.style.overflow= "auto"; // scrolling start ho jayega
+    });
+});
 const logg=document.getElementById("logg")
 const signn=document.getElementById("signn")
 const brand= document.getElementById("brand")
@@ -1491,14 +1500,14 @@ const pointer2=()=>{
 
 document.getElementById("popup").classList.toggle("hidden")
 if(popup.classList.contains("hidden"))
-  {
+  { document.body.style.overflow= "auto";
     root.style.opacity=1
        alc.addEventListener('click',pointer1)
         menu.addEventListener('click',pointer3)
         login.addEventListener('click',pointer4)
   } 
   else{
- 
+   document.body.style.overflow= "hidden";
     root.style.opacity=.1
        alc.removeEventListener('click',pointer1)
         menu.removeEventListener('click',pointer3)
@@ -1511,6 +1520,7 @@ if(popup.classList.contains("hidden"))
 filter.addEventListener('click',pointer2)
 
 const pointer5=()=>{
+  document.body.style.overflow= "auto";
   const element=  document.querySelector('input[name="option"]:checked')
   
 // attribute ke name pr select krna jb checked ho
@@ -1549,12 +1559,14 @@ document.getElementById("pank").classList.add("moh")
           alc.addEventListener('click',pointer1)
          filter.addEventListener('click',pointer2)
          login.addEventListener('click',pointer4)
+         
 }
 document.getElementById("applyfilter").addEventListener('click',pointer5)
 
 
 
 const pointer6=()=>{
+  document.body.style.overflow= "auto";
   document.getElementById("popup").classList.add("hidden")
  document.getElementById("root").style.opacity=1
   menu.addEventListener('click',pointer3)
