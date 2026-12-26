@@ -36,6 +36,7 @@
 
 
 // background color changing 39-46
+<<<<<<< HEAD
 window.addEventListener("load", () => {
     const popup = document.getElementById("welcomePopup");
     const closeBtn = document.getElementById("closeWelcome");
@@ -45,6 +46,8 @@ window.addEventListener("load", () => {
         document.body.style.overflow= "auto"; // scrolling start ho jayega
     });
 });
+=======
+>>>>>>> 52dd186c0e3b3f30ed9c3070ee68b7559ca0c992
 const logg=document.getElementById("logg")
 const signn=document.getElementById("signn")
 const brand= document.getElementById("brand")
@@ -1500,14 +1503,22 @@ const pointer2=()=>{
 
 document.getElementById("popup").classList.toggle("hidden")
 if(popup.classList.contains("hidden"))
+<<<<<<< HEAD
   { document.body.style.overflow= "auto";
+=======
+  {
+>>>>>>> 52dd186c0e3b3f30ed9c3070ee68b7559ca0c992
     root.style.opacity=1
        alc.addEventListener('click',pointer1)
         menu.addEventListener('click',pointer3)
         login.addEventListener('click',pointer4)
   } 
   else{
+<<<<<<< HEAD
    document.body.style.overflow= "hidden";
+=======
+ 
+>>>>>>> 52dd186c0e3b3f30ed9c3070ee68b7559ca0c992
     root.style.opacity=.1
        alc.removeEventListener('click',pointer1)
         menu.removeEventListener('click',pointer3)
@@ -1520,7 +1531,10 @@ if(popup.classList.contains("hidden"))
 filter.addEventListener('click',pointer2)
 
 const pointer5=()=>{
+<<<<<<< HEAD
   document.body.style.overflow= "auto";
+=======
+>>>>>>> 52dd186c0e3b3f30ed9c3070ee68b7559ca0c992
   const element=  document.querySelector('input[name="option"]:checked')
   
 // attribute ke name pr select krna jb checked ho
@@ -1559,14 +1573,20 @@ document.getElementById("pank").classList.add("moh")
           alc.addEventListener('click',pointer1)
          filter.addEventListener('click',pointer2)
          login.addEventListener('click',pointer4)
+<<<<<<< HEAD
          
+=======
+>>>>>>> 52dd186c0e3b3f30ed9c3070ee68b7559ca0c992
 }
 document.getElementById("applyfilter").addEventListener('click',pointer5)
 
 
 
 const pointer6=()=>{
+<<<<<<< HEAD
   document.body.style.overflow= "auto";
+=======
+>>>>>>> 52dd186c0e3b3f30ed9c3070ee68b7559ca0c992
   document.getElementById("popup").classList.add("hidden")
  document.getElementById("root").style.opacity=1
   menu.addEventListener('click',pointer3)
